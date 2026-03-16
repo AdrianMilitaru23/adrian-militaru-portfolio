@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Acesta este primul site!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+
+      :root { --blur: blur(14px); }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        background-image: url('Background.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        font-family: 'DM Sans', sans-serif;
+        min-height: 100vh;
+        scroll-behavior: smooth; /* ← derulare lină */
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 10, 30, 0.55);
+        z-index: 0;
+      }
+
+      nav, .continut { position: relative; z-index: 1; }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 40px;
+        background: rgba(10,10,30,0.6);
+        backdrop-filter: var(--blur);
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .logo { color: white; font-family: 'Playfair Display', serif; font-size: 22px; }
+      .nav-links { display: flex; gap: 8px; list-style: none; }
+      .nav-links a {
+        color: rgba(255,255,255,0.8);
+        text-decoration: none;
+        font-size: 15px;
+        padding: 7px 18px;
+        border-radius: 20px;
+        border: 1px solid transparent;
+        transition: all 0.3s;
+      }
+      .nav-links a:hover {
+        color: white;
+        background: rgba(255,255,255,0.15);
+        border-color: rgba(255,255,255,0.25);
+      }
+
+      .continut { padding: 0 40px 80px; max-width: 900px; margin: 0 auto; }
+
+      section { padding-top: 80px; }
+
+      h1 { color: white; font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+      h2 { color: white; font-family: 'Playfair Display', serif; font-size: 26px; margin: 32px 0 12px; }
+      p  { color: rgba(255,255,255,0.85); font-size: 16px; margin-bottom: 8px; line-height: 1.7; }
+      article { color: rgba(255,255,255,0.65); font-size: 14px; font-style: italic; margin-bottom: 8px; }
+
+      .separator { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0; }
+
+      .chenar-rotire {
+        position: relative;
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: var(--blur);
+        border-radius: 16px;
+        padding: 28px;
+        margin: 24px 0;
+        overflow: hidden;
+      }
+      .chenar-rotire::before {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        background: conic-gradient(from 0deg, #ff4444, #ff8800, #ffff00, #00ff88, #0088ff, #8800ff, #ff4444);
+        border-radius: 18px;
+        animation: rotire 4s linear infinite;
+        z-index: -1;
+      }
+      .chenar-rotire::after {
+        content: '';
+        position: absolute;
+        inset: 3px;
+        background: rgba(10, 15, 40, 0.85);
+        border-radius: 14px;
+        z-index: -1;
+      }
+      @keyframes rotire {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+
+      .chenar-curgere {
+        position: relative;
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: var(--blur);
+        border-radius: 16px;
+        padding: 28px;
+        margin: 24px 0;
+        border: 1px solid rgba(255,255,255,0.15);
+      }
+      .chenar-curgere::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 3px;
+        background: linear-gradient(90deg, #ff4444, #ff8800, #ffff00, #00ff88, #0088ff, #8800ff, #ff4444);
+        background-size: 200%;
+        border-radius: 16px 16px 0 0;
+        animation: curgere 3s linear infinite;
+      }
+      @keyframes curgere {
+        from { background-position: 0%; }
+        to   { background-position: 200%; }
+      }
+
+      .chenar-puls {
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: var(--blur);
+        border-radius: 16px;
+        padding: 28px;
+        margin: 24px 0;
+        border: 2px solid rgba(100, 180, 255, 0.6);
+        animation: puls 2.5s ease-in-out infinite;
+      }
+      @keyframes puls {
+        0%, 100% { border-color: rgba(100,180,255,0.4); box-shadow: 0 0 10px rgba(100,180,255,0.2); }
+        50%       { border-color: rgba(100,180,255,1);   box-shadow: 0 0 25px rgba(100,180,255,0.6), 0 0 50px rgba(100,180,255,0.2); }
+      }
+
+      .tip-label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 500;
+        padding: 3px 10px;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.15);
+        color: rgba(255,255,255,0.7);
+        margin-bottom: 12px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .chenar-rotire h2,
+      .chenar-curgere h2,
+      .chenar-puls h2 { margin: 0 0 10px; font-size: 20px; }
+      .chenar-rotire p,
+      .chenar-curgere p,
+      .chenar-puls p { margin: 0; font-size: 15px; }
+
+    </style>
+  </head>
+  <body>
+
+    <nav>
+      <div class="logo">Site-ul Meu</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="despre.html">Despre</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="continut">
+
+      <section id="acasa">
+        <h1>Primul meu website!</h1>
+        <p>Acesta este primul site creat de mine, un proiect prin care îmi dezvolt abilitățile în programare și web development.</p>
+        <article>Aici prezint cine sunt, experiența mea și proiectele la care lucrez. Acest site marchează începutul parcursului meu în domeniul tehnologiei și dezvoltării software.</article>
+      </section>
+
+      <hr class="separator">
+
+      <section id="despre">
+        <div class="chenar-rotire">
+          <h2>📚 Educație</h2>
+          <p>Student la Universitatea Tehnică de Construcții din București, unde studiez în domeniul ingineriei și dezvolt competențe tehnice în construcții și tehnologie. În liceu am urmat specializarea Matematică-Informatică, unde am construit baza pentru programare și gândire logică.</p>
+        </div>
+
+        <div class="chenar-curgere">
+          <h2>💻 Competențe</h2>
+          <p>Am cunoștințe în mai multe limbaje de programare și tehnologii, precum:
+Java,
+C++,
+C,
+Python,
+Microsoft Office,
+Îmi dezvolt constant abilitățile prin proiecte personale și experiențe practice.</p>
+        </div>
+
+        <div class="chenar-puls">
+          <h2>💼 Experiență</h2>
+          <p>Am acumulat 3 ani de experiență în domeniul HoReCa, lucrând ca ospătar, unde am dezvoltat abilități importante precum:
+
+comunicarea cu oamenii,
+organizarea,
+lucrul sub presiune,
+De asemenea, am participat la un internship DevOps, unde am avut contact cu procese tehnice din domeniul IT.</p>
+        </div>
+
+        <h2>Acest website reprezintă începutul parcursului meu în dezvoltarea web și programare.</h2>
+        <article>Mulțumesc pentru vizită!</article>
+      </section>
+
+      <hr class="separator">
+
+      
+      <section id="contact">
+        <h2>Contact</h2>
+        <div class="chenar-curgere">
+          <p>Scrie-mi un mesaj sau găsește-mă pe rețelele sociale!</p>
+          <br>
+          <p>📷 Instagram: adrian_militaru23</p>
+          <p>📱 +40 720063304</p>
+        </div>
+      </section>
+
+    </div>
+
+  </body>
+</html>
