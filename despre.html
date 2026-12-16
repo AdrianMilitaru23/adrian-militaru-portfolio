@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>Despre - Site-ul Meu</title>
+    <title>About - My Website</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
     <style>
       :root { --blur: blur(14px); }
       * { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
       body {
         background-image: url('Background.png');
         background-size: cover;
@@ -24,8 +24,8 @@
         background: rgba(10, 10, 30, 0.55);
         z-index: 0;
       }
-      nav, .continut { position: relative; z-index: 1; }
- 
+      nav, .content { position: relative; z-index: 1; }
+
       nav {
         display: flex;
         justify-content: space-between;
@@ -54,19 +54,19 @@
         background: rgba(255,255,255,0.15);
         border-color: rgba(255,255,255,0.25);
       }
-      .nav-links a.activ {
+      .nav-links a.active {
         color: white;
         background: rgba(255,255,255,0.2);
         border-color: rgba(255,255,255,0.35);
       }
- 
-      .continut { padding: 60px 40px 80px; max-width: 900px; margin: 0 auto; }
- 
+
+      .content { padding: 60px 40px 80px; max-width: 900px; margin: 0 auto; }
+
       h1 { color: white; font-family: 'Playfair Display', serif; font-size: 48px; margin-bottom: 16px; text-shadow: 0 2px 20px rgba(0,0,0,0.5); }
       h2 { color: white; font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 12px; }
       p  { color: rgba(255,255,255,0.85); font-size: 16px; margin-bottom: 12px; line-height: 1.8; }
- 
-      .chenar-curgere {
+
+      .flowing-border {
         position: relative;
         background: rgba(255,255,255,0.08);
         backdrop-filter: var(--blur);
@@ -75,7 +75,7 @@
         margin: 24px 0;
         border: 1px solid rgba(255,255,255,0.15);
       }
-      .chenar-curgere::before {
+      .flowing-border::before {
         content: '';
         position: absolute;
         top: 0; left: 0;
@@ -83,25 +83,25 @@
         background: linear-gradient(90deg, #ff4444, #ff8800, #ffff00, #00ff88, #0088ff, #8800ff, #ff4444);
         background-size: 200%;
         border-radius: 16px 16px 0 0;
-        animation: curgere 3s linear infinite;
+        animation: flow 3s linear infinite;
       }
-      @keyframes curgere { from { background-position: 0%; } to { background-position: 200%; } }
- 
-      .chenar-puls {
+      @keyframes flow { from { background-position: 0%; } to { background-position: 200%; } }
+
+      .pulse-border {
         background: rgba(255,255,255,0.08);
         backdrop-filter: var(--blur);
         border-radius: 16px;
         padding: 28px;
         margin: 24px 0;
         border: 2px solid rgba(100,180,255,0.6);
-        animation: puls 2.5s ease-in-out infinite;
+        animation: pulse 2.5s ease-in-out infinite;
       }
-      @keyframes puls {
+      @keyframes pulse {
         0%, 100% { border-color: rgba(100,180,255,0.4); box-shadow: 0 0 10px rgba(100,180,255,0.2); }
         50%       { border-color: rgba(100,180,255,1);   box-shadow: 0 0 25px rgba(100,180,255,0.6); }
       }
- 
-      .tip-label {
+
+      .type-label {
         display: inline-block;
         font-size: 11px;
         font-weight: 500;
@@ -117,34 +117,31 @@
   </head>
   <body>
     <nav>
-      <a class="logo" href="Primul_site.html">Site-ul Meu</a>
+      <a class="logo" href="Primul_site.html">My Website</a>
       <ul class="nav-links">
-        <li><a href="Primul_site.html">Acasă</a></li>
-        <li><a href="despre.html" class="activ">Despre</a></li>
+        <li><a href="Primul_site.html">Home</a></li>
+        <li><a href="despre.html" class="active">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
- 
-    <div class="continut">
-      <h1>Despre</h1>
- 
-      <div class="chenar-curgere">
-        <h2>🔵 Despre mine (secțiunea CV / About Me)</h2>
-        <p>Mă numesc Militaru Adrian și sunt student la Universitatea Tehnică de Construcții din București. Sunt o persoană dedicată, interesată de tehnologie, inginerie și dezvoltare profesională continuă.
 
-Pe lângă studiile universitare, îmi dezvolt constant abilitățile tehnice prin proiecte personale și experiențe practice. Am avut ocazia să particip la un internship tehnic și să observ procese din domeniul construcțiilor, ceea ce mi-a consolidat interesul pentru infrastructură și tehnologie.
+    <div class="content">
+      <h1>About</h1>
 
-Experiența mea de muncă în domeniul HoReCa m-a ajutat să dezvolt abilități importante precum comunicarea, organizarea și capacitatea de a lucra eficient în situații solicitante.
-
-În timpul liber îmi place să cânt la acordeon, să petrec timp în natură și să joc fotbal, activități care mă ajută să îmi mențin echilibrul și energia.</p>
+      <div class="flowing-border">
+        <h2>🔵 About Me</h2>
+        <p>My name is Militaru Adrian and I am a student at the Technical University of Civil Engineering of Bucharest. I am a dedicated person interested in technology, engineering, and continuous professional development.</p>
+        <p>Alongside my university studies, I constantly develop my technical skills through personal projects and practical experience. I have had the opportunity to take part in a technical internship and observe processes in the construction field, which strengthened my interest in infrastructure and technology.</p>
+        <p>My work experience in the HoReCa industry helped me build important skills such as communication, organization, and the ability to work effectively in demanding situations.</p>
+        <p>In my free time, I enjoy playing the accordion, spending time in nature, and playing football—activities that help me maintain my balance and energy.</p>
       </div>
- 
-      <div class="chenar-puls">
-        <h2>🤝 Voluntariat</h2>
-        <p>Sunt voluntar în Asociația Studenților Constructori din București, unde particip la organizarea de evenimente educaționale și sociale pentru studenți. Voluntariatul mă ajută să îmi dezvolt spiritul de echipă și abilitățile de organizare.</p>
+
+      <div class="pulse-border">
+        <h2>🤝 Volunteering</h2>
+        <p>I am a volunteer with the Construction Students Association of Bucharest, where I help organize educational and social events for students. Volunteering helps me develop my teamwork spirit and organizational skills.</p>
       </div>
- 
-      <p>Mulțumesc pentru că ai vizitat site-ul meu. Acesta este doar începutul călătoriei mele în programare și dezvoltare web.</p>
+
+      <p>Thank you for visiting my website. This is only the beginning of my journey in programming and web development.</p>
     </div>
   </body>
 </html>
