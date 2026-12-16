@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>Acesta este primul site!</title>
+    <title>This is my first website!</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
     <style>
@@ -17,7 +17,7 @@
         background-attachment: fixed;
         font-family: 'DM Sans', sans-serif;
         min-height: 100vh;
-        scroll-behavior: smooth; /* ← derulare lină */
+        scroll-behavior: smooth; /* ← smooth scrolling */
       }
 
       body::before {
@@ -28,7 +28,7 @@
         z-index: 0;
       }
 
-      nav, .continut { position: relative; z-index: 1; }
+      nav, .content { position: relative; z-index: 1; }
 
       nav {
         display: flex;
@@ -60,7 +60,7 @@
         border-color: rgba(255,255,255,0.25);
       }
 
-      .continut { padding: 0 40px 80px; max-width: 900px; margin: 0 auto; }
+      .content { padding: 0 40px 80px; max-width: 900px; margin: 0 auto; }
 
       section { padding-top: 80px; }
 
@@ -71,7 +71,7 @@
 
       .separator { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0; }
 
-      .chenar-rotire {
+      .rotating-border {
         position: relative;
         background: rgba(255,255,255,0.08);
         backdrop-filter: var(--blur);
@@ -80,16 +80,16 @@
         margin: 24px 0;
         overflow: hidden;
       }
-      .chenar-rotire::before {
+      .rotating-border::before {
         content: '';
         position: absolute;
         inset: -4px;
         background: conic-gradient(from 0deg, #ff4444, #ff8800, #ffff00, #00ff88, #0088ff, #8800ff, #ff4444);
         border-radius: 18px;
-        animation: rotire 4s linear infinite;
+        animation: rotate 4s linear infinite;
         z-index: -1;
       }
-      .chenar-rotire::after {
+      .rotating-border::after {
         content: '';
         position: absolute;
         inset: 3px;
@@ -97,12 +97,12 @@
         border-radius: 14px;
         z-index: -1;
       }
-      @keyframes rotire {
+      @keyframes rotate {
         from { transform: rotate(0deg); }
         to   { transform: rotate(360deg); }
       }
 
-      .chenar-curgere {
+      .flowing-border {
         position: relative;
         background: rgba(255,255,255,0.08);
         backdrop-filter: var(--blur);
@@ -111,7 +111,7 @@
         margin: 24px 0;
         border: 1px solid rgba(255,255,255,0.15);
       }
-      .chenar-curgere::before {
+      .flowing-border::before {
         content: '';
         position: absolute;
         top: 0; left: 0;
@@ -119,28 +119,28 @@
         background: linear-gradient(90deg, #ff4444, #ff8800, #ffff00, #00ff88, #0088ff, #8800ff, #ff4444);
         background-size: 200%;
         border-radius: 16px 16px 0 0;
-        animation: curgere 3s linear infinite;
+        animation: flow 3s linear infinite;
       }
-      @keyframes curgere {
+      @keyframes flow {
         from { background-position: 0%; }
         to   { background-position: 200%; }
       }
 
-      .chenar-puls {
+      .pulse-border {
         background: rgba(255,255,255,0.08);
         backdrop-filter: var(--blur);
         border-radius: 16px;
         padding: 28px;
         margin: 24px 0;
         border: 2px solid rgba(100, 180, 255, 0.6);
-        animation: puls 2.5s ease-in-out infinite;
+        animation: pulse 2.5s ease-in-out infinite;
       }
-      @keyframes puls {
+      @keyframes pulse {
         0%, 100% { border-color: rgba(100,180,255,0.4); box-shadow: 0 0 10px rgba(100,180,255,0.2); }
         50%       { border-color: rgba(100,180,255,1);   box-shadow: 0 0 25px rgba(100,180,255,0.6), 0 0 50px rgba(100,180,255,0.2); }
       }
 
-      .tip-label {
+      .type-label {
         display: inline-block;
         font-size: 11px;
         font-weight: 500;
@@ -153,75 +153,62 @@
         text-transform: uppercase;
       }
 
-      .chenar-rotire h2,
-      .chenar-curgere h2,
-      .chenar-puls h2 { margin: 0 0 10px; font-size: 20px; }
-      .chenar-rotire p,
-      .chenar-curgere p,
-      .chenar-puls p { margin: 0; font-size: 15px; }
+      .rotating-border h2,
+      .flowing-border h2,
+      .pulse-border h2 { margin: 0 0 10px; font-size: 20px; }
+      .rotating-border p,
+      .flowing-border p,
+      .pulse-border p { margin: 0; font-size: 15px; }
 
     </style>
   </head>
   <body>
 
     <nav>
-      <div class="logo">Site-ul Meu</div>
+      <div class="logo">My Website</div>
       <ul class="nav-links">
-        <li><a href="index.html">Acasă</a></li>
-        <li><a href="despre.html">Despre</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="despre.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
 
-    <div class="continut">
+    <div class="content">
 
-      <section id="acasa">
-        <h1>Primul meu website!</h1>
-        <p>Acesta este primul site creat de mine, un proiect prin care îmi dezvolt abilitățile în programare și web development.</p>
-        <article>Aici prezint cine sunt, experiența mea și proiectele la care lucrez. Acest site marchează începutul parcursului meu în domeniul tehnologiei și dezvoltării software.</article>
+      <section id="home">
+        <h1>My first website!</h1>
+        <p>This is the first website I built, a project through which I am developing my skills in programming and web development.</p>
+        <article>Here I introduce who I am, my experience, and the projects I am working on. This website marks the beginning of my journey in technology and software development.</article>
       </section>
 
       <hr class="separator">
 
-      <section id="despre">
-        <div class="chenar-rotire">
-          <h2>📚 Educație</h2>
-          <p>Student la Universitatea Tehnică de Construcții din București, unde studiez în domeniul ingineriei și dezvolt competențe tehnice în construcții și tehnologie. În liceu am urmat specializarea Matematică-Informatică, unde am construit baza pentru programare și gândire logică.</p>
+      <section id="about">
+        <div class="rotating-border">
+          <h2>📚 Education</h2>
+          <p>Student at the Technical University of Civil Engineering of Bucharest, where I study engineering and develop technical skills in construction and technology. In high school, I majored in Mathematics and Computer Science, where I built my foundation in programming and logical thinking.</p>
         </div>
 
-        <div class="chenar-curgere">
-          <h2>💻 Competențe</h2>
-          <p>Am cunoștințe în mai multe limbaje de programare și tehnologii, precum:
-Java,
-C++,
-C,
-Python,
-Microsoft Office,
-Îmi dezvolt constant abilitățile prin proiecte personale și experiențe practice.</p>
+        <div class="flowing-border">
+          <h2>💻 Skills</h2>
+          <p>I have knowledge of several programming languages and technologies, such as: Java, C++, C, Python, and Microsoft Office. I constantly develop my skills through personal projects and practical experience.</p>
         </div>
 
-        <div class="chenar-puls">
-          <h2>💼 Experiență</h2>
-          <p>Am acumulat 3 ani de experiență în domeniul HoReCa, lucrând ca ospătar, unde am dezvoltat abilități importante precum:
-
-comunicarea cu oamenii,
-organizarea,
-lucrul sub presiune,
-De asemenea, am participat la un internship DevOps, unde am avut contact cu procese tehnice din domeniul IT.</p>
+        <div class="pulse-border">
+          <h2>💼 Experience</h2>
+          <p>I have gained 3 years of experience in the HoReCa industry working as a waiter, where I developed important skills such as communication with people, organization, and working under pressure. I also took part in a DevOps internship, where I gained exposure to technical processes in the IT field.</p>
         </div>
 
-        <h2>Acest website reprezintă începutul parcursului meu în dezvoltarea web și programare.</h2>
-        <article>Mulțumesc pentru vizită!</article>
+        <h2>This website represents the beginning of my journey in web development and programming.</h2>
+        <article>Thank you for visiting!</article>
       </section>
 
       <hr class="separator">
 
-      
       <section id="contact">
         <h2>Contact</h2>
-        <div class="chenar-curgere">
-          <p>Scrie-mi un mesaj sau găsește-mă pe rețelele sociale!</p>
-          <br>
+        <div class="flowing-border">
+          <p>Send me a message or find me on social media!</p>
           <p>📷 Instagram: adrian_militaru23</p>
           <p>📱 +40 720063304</p>
         </div>
